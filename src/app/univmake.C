@@ -35,6 +35,7 @@ bool is_reweightable_mc_ntuple( const std::string& input_file_name ) {
 }
 
 int main( int argc, char* argv[] ) {
+ // std::cout<<"argc  "<<argc<<std::endl;
 
   if ( argc != 4 && argc != 5 ) {
     std::cout << "Usage: univmake LIST_FILE"
@@ -118,6 +119,7 @@ int main( int argc, char* argv[] ) {
       << input_file_name << '\n';
 
     UniverseMaker univ_maker( univmake_config_file_name );
+    
 
     univ_maker.add_input_file( input_file_name.c_str() );
 

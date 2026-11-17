@@ -155,7 +155,7 @@ private:
 
   std::string selection_name_;
   int num_passed_events_;
-
+  int true_signal_passed_events_;
   int event_category_;
 
   bool selected_;

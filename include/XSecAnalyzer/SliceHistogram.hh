@@ -101,7 +101,7 @@ SliceHistogram* SliceHistogram::make_slice_histogram( TH1D& reco_bin_histogram,
       // histogram
       slice_bin_content += reco_bin_histogram.GetBinContent( rb_idx + 1 );
     }
-
+   // std::cout<<slice_bin_idx<<"   "<<slice_bin_content<<std::endl;
     slice_hist->SetBinContent( slice_bin_idx, slice_bin_content );
 
   } // slice bins
@@ -386,6 +386,10 @@ SliceHistogram::Chi2Result SliceHistogram::get_chi2(
 
   // Get access to a TMatrixD object representing the covariance matrix.
   auto cov_matrix = cov_mat.get_matrix();
+  std::cout<<"cov matrix"<<std::endl;
+  (cov_matrix)->Print();
+  (cmat_.cov_matrix_)->Print();
+  (other.cmat_.cov_matrix_)->Print();
 
   // Invert the covariance matrix
   auto inverse_cov_matrix = invert_matrix( *cov_matrix, inversion_tol );

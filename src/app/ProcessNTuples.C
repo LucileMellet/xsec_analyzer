@@ -21,8 +21,8 @@
 #include "TParameter.h"
 #include "TTree.h"
 #include "TVector3.h"
-
-// XSecAnalyzer includes
+#include "TSystem.h"
+/// XSecAnalyzer includes
 #include "XSecAnalyzer/AnalysisEvent.hh"
 #include "XSecAnalyzer/Branches.hh"
 #include "XSecAnalyzer/Constants.hh"
@@ -72,6 +72,9 @@ void analyze( const std::string& input_filename,
       summed_pot += pot;
     }
   }
+  // Set the file type as an environment variable for use in selections
+  gSystem->Setenv( "XSEC_ANALYZER_FILE_TYPE", file_type.c_str() );
+
 
   TParameter<float>* summed_pot_param = new TParameter<float>( "summed_pot",
     summed_pot );
@@ -86,7 +89,10 @@ void analyze( const std::string& input_filename,
   }
 
   out_file->cd();
+  int selcount = 0;
   for ( auto& sel : selections ) {
+    //  std::cout <<"sel"<<selection_names[selcount]<<std::endl;
+      selcount+=1;
     sel->setup( out_tree );
   }
 
@@ -113,10 +119,11 @@ void analyze( const std::string& input_filename,
     // Create a new AnalysisEvent object. This will reset all analysis
     // variables for the current event.
     AnalysisEvent cur_event;
-
+//std::cout <<"about to set branches"<<std::endl;
     // Set branch addresses for the member variables that will be read
     // directly from the Event TTree.
     set_event_branch_addresses( events_ch, cur_event );
+//std::cout <<"done with set branches"<<std::endl;
 
     // TChain::LoadTree() returns the entry number that should be used with
     // the current TTree object, which (together with the TBranch objects
@@ -132,6 +139,7 @@ void analyze( const std::string& input_filename,
     // Load all of the branches for which we've called
     // TChain::SetBranchAddress() above
     events_ch.GetEntry( events_entry );
+//std::cout <<"done with get entry"<<std::endl;
 
     // Handle integrating signal enhanced samples
     // note that these are typically generated only in the active volume
@@ -141,13 +149,13 @@ void analyze( const std::string& input_filename,
     // *** Intrinsic Nue ***
     if (file_type == "nueMC" || file_type == "nueDV") {
       // inverse cut, to avoid any accidental double-counting
-      if ( !(std::abs(cur_event.mc_nu_pdg_) == 12 && cur_event.mc_nu_ccnc_ == 0 && point_inside_FV(AV, cur_event.mc_nu_vx_, cur_event.mc_nu_vy_, cur_event.mc_nu_vz_)) ) {
+      if ( !(std::abs(cur_event.mc_nu_pdg_) == 12 && cur_event.mc_nu_ccnc_ == 0 ) ) {
         ++events_entry;
         continue;
       }
     }
     if (file_type == "numuMC") {
-      if ( (std::abs(cur_event.mc_nu_pdg_) == 12 && cur_event.mc_nu_ccnc_ == 0 && point_inside_FV(AV, cur_event.mc_nu_vx_, cur_event.mc_nu_vy_, cur_event.mc_nu_vz_)) ) {
+      if ( (std::abs(cur_event.mc_nu_pdg_) == 12 && cur_event.mc_nu_ccnc_ == 0) ) {
         ++events_entry;
         continue;
       }
@@ -170,10 +178,14 @@ void analyze( const std::string& input_filename,
       created_output_branches = true;
     }
     set_event_output_branch_addresses(*out_tree, cur_event, create_them );
-
+//std::cout <<"done with output branches"<<std::endl;
+  int selcount2 = 0;
     for ( auto& sel : selections ) {
+   //   std::cout <<"sel after outpu branches "<<selection_names[selcount2]<<std::endl;
+      selcount2+=1;
       sel->apply_selection( &cur_event );
     }
+//std::cout <<"done with applying selection"<<std::endl;
 
     // We're done. Save the results and move on to the next event.
     out_tree->Fill();
@@ -188,9 +200,14 @@ void analyze( const std::string& input_filename,
   for ( auto& sel : selections ) {
     sel->final_tasks();
   }
+  std::cout << "About to write tree" << std::endl;
 
   out_tree->Write();
+    std::cout << "About to close file" << std::endl;
+
   out_file->Close();
+  std::cout << "About delete out_file" << std::endl;
+
   delete out_file;
 }
 

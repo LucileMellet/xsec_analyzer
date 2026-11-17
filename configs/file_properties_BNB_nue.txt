@@ -1,0 +1,27 @@
+# Format: file_name run file_type [triggers POT (for data only)]
+# Beam-off data
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-bnb_beam_off_peleeTuple_uboone_v08_00_00_70_run1.root 1 extBNB 65744587 0
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-Run5_bnb_beamOff_PeLee_ntuples_run5_ana_ana_bdt.root 5 extBNB 107466402 0
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-bnb_beam_off_peleeTuple_uboone_v08_00_00_70_run2_bdt.root 2 extBNB 153905891 0
+#
+# Beam-on data fake data Nuwro
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-high_stat_prodgenie_bnb_nu_overlay_DetVar_Run1_NuWro_reco2_reco2.root 1 onBNB 68743488 3.08E+20
+#/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples_tests/run1_FD_test_recovery.root 1 onBNB 68743488 3.08E+20
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-high_stat_prodgenie_bnb_nu_overlay_DetVar_Run2_NuWro_reco2_reco2.root 2 onBNB 61882791 3.07E+20
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-high_stat_prodgenie_bnb_nu_nuwro_overlay_run5_pelee.root 5 onBNB 35265730 3.68E+20
+#
+# Dirt MC
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run1_dirt.root 1 dirtMC
+#
+# Intrinsic nue MC
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run1_nue.root 1 nueMC
+#
+# numu MC
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run1_nu.root 1 numuMC
+#
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run2_nu_bdt.root 2 numuMC 
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run2_nue_bdt.root 2 nueMC 
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run2a_dirt_bdt.root 2 dirtMC 
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-run5_bnb_nu_overlay_ntuple_v08_00_00_67_run5_ana_bdt.root 5 numuMC 
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-run5_bnb_intrinsic_nue_overlay_pandora_unified_reco2_reco2_ana_bdt.root 5 nueMC 
+/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples/Runs125/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run5_dirt_bdt.root 5 dirtMC 

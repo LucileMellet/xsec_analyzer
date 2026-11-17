@@ -187,7 +187,7 @@ class FilePropertiesManager {
     inline void load_file_properties(
       const std::string& input_table_file_name = "" )
     {
-
+      std::cout<<"input_table_file_name  "<<input_table_file_name<<std::endl;
       // Clear out any pre-existing contents of the owned maps storing
       // analysis ntuple file properties
       ntuple_file_map_.clear();
@@ -205,13 +205,15 @@ class FilePropertiesManager {
       // use the default one
       std::string in_file_name( input_table_file_name );
       if ( in_file_name.empty() ) {
-        in_file_name = analysis_path_ + "/configs/file_properties.txt";
+        in_file_name = analysis_path_ + "/configs/file_properties_BNB_nue.txt";
+     //   in_file_name = analysis_path_ + "/configs/file_properties_BNB_nue_tests.txt";
 	std::cout << "Loading default file properties from "
           << in_file_name << '\n';
       }
       else {
-        std::cout << "Loading file properties from " << in_file_name << '\n';
+        std::cout << "Loading file properties from: " << in_file_name << '\n';
       }
+        std::cout << "done getting name file properties file "<<std::endl;
 
       // Store the name of the configuration file that was used so that (if
       // needed) we can retrieve it later
@@ -223,7 +225,7 @@ class FilePropertiesManager {
         throw std::runtime_error( "The file properties configuration file \""
           + in_file_name + "\" could not be opened." );
       }
-
+        std::cout << "about to got to while loop "<<std::endl;
       std::string temp_line;
       while ( std::getline(in_file, temp_line) ) {
         // Ignore lines that begin with the '#' character (this allows for
@@ -232,17 +234,25 @@ class FilePropertiesManager {
 
         // Read in the ntuple file name, the run number, and the file type from
         // the current line of the table file
+        std::cout << "about to read ntuple name "<<std::endl;
         std::string file_name;
         int run;
         std::string type_str;
         std::istringstream temp_ss( temp_line );
         temp_ss >> file_name >> run >> type_str;
+        std::cout << temp_line<<std::endl;
 
         // Convert the type string into an enum class value
+
+        std::cout << "about to get ntuple type "<<std::endl;
+       // std::cout << "type_str"<<std::endl;
+       // std::cout << type_str<<std::endl;
+
         NtupleFileType type = string_to_file_type_map_.at( type_str );
 
         // If there is not an inner map for the current run number, then create
         // one
+        std::cout << "about to read run map things "<<std::endl;
         if ( !ntuple_file_map_.count(run) ) {
           ntuple_file_map_[ run ] = std::map< NtupleFileType,
             std::set<std::string> >();
@@ -251,25 +261,33 @@ class FilePropertiesManager {
 
         // If there is not a set of files for the current ntuple file type,
         // then create one
+        std::cout << "about to create set of files "<<std::endl;
+
         if ( !run_map.count(type) ) {
           run_map[ type ] = std::set< std::string >();
         }
         auto& file_set = run_map.at( type );
+      //  std::cout << "about to insert file names "<<std::endl;
 
         // Insert the current file name into the appropriate place in the map
         file_set.insert( file_name );
 
         // For data files, also read in the trigger count and POT exposure
         // needed for normalization purposes
+        std::cout << "about to deal with POT/trigger "<<std::endl;
+
         if ( type == NtupleFileType::kOnBNB
           || type == NtupleFileType::kExtBNB )
         {
           int trigs;
           double pot;
           temp_ss >> trigs >> pot;
+        std::cout << "name for POT =  "<<file_name<<std::endl;
 
           // Store this information in the normalization map
           data_norm_map_[ file_name ] = TriggersAndPOT( trigs, pot );
+       //   std::cout << "end of while loop "<<std::endl;
+
         }
       }
     }

@@ -32,6 +32,9 @@ constexpr int BOGUS_INT = 9999;
 constexpr int BOGUS_INDEX = -1;
 constexpr float LOW_FLOAT = -1e30;
 constexpr float DEFAULT_WEIGHT = 1.;
+constexpr float DEFAULT_ZERO = 0.;
+constexpr int DEFAULT_ZERO_INT = 0;
+constexpr float DEFAULT_TEN = 10.;
 
 // Integer representation of CC versus NC for the ccnc branch
 constexpr int CHARGED_CURRENT = 0;
@@ -52,7 +55,7 @@ constexpr float LEAD_P_MIN_MOM_CUT = 0.250; // GeV/c
 constexpr float LEAD_P_MAX_MOM_CUT = 1.; // GeV/c
 constexpr float MUON_P_MIN_MOM_CUT = 0.100; // GeV/c
 constexpr float MUON_P_MAX_MOM_CUT = 1.200; // GeV/c
-constexpr float CHARGED_PI_MOM_CUT = 0.; // GeV/c
+constexpr float CHARGED_PI_MOM_CUT = 0.113; // GeV/c
 constexpr float MUON_MOM_QUALITY_CUT = 0.25; // fractional difference
 constexpr float PROTON_MIN_MOM_CUT = 0.3; //GeV/c
 constexpr float PROTON_MAX_MOM_CUT = 1.0; //GeV/c

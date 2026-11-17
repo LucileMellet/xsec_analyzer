@@ -3,6 +3,11 @@
 #include "XSecAnalyzer/Selections/CC1mu1p0pi.hh"
 #include "XSecAnalyzer/Selections/CC1mu2p0pi.hh"
 #include "XSecAnalyzer/Selections/CC1muNp0pi.hh"
+#include "XSecAnalyzer/Selections/NueCC0piBNB.hh"
+#include "XSecAnalyzer/Selections/NueCC0pi0pBNB.hh"
+#include "XSecAnalyzer/Selections/NumuCC0pi0pBNB.hh"
+#include "XSecAnalyzer/Selections/NumuCC0piNpBNB.hh"
+
 #include "XSecAnalyzer/Selections/NuMICC1e.hh"
 #include "XSecAnalyzer/Selections/DummySelection.hh"
 #include "XSecAnalyzer/Selections/SelectionFactory.hh"
@@ -25,6 +30,18 @@ SelectionBase* SelectionFactory::CreateSelection(
   }
   else if ( selection_name == "NuMICC1e" ) {
     sel = new NuMICC1e;
+  }
+  else if ( selection_name == "NueCC0piBNB" ) {
+  sel = new NueCC0piBNB;}
+
+  else if ( selection_name == "NueCC0pi0pBNB" ) {
+  sel = new NueCC0pi0pBNB;
+  }
+  else if ( selection_name == "NumuCC0piNpBNB" ) {
+  sel = new NumuCC0piNpBNB;}
+
+  else if ( selection_name == "NumuCC0pi0pBNB" ) {
+  sel = new NumuCC0pi0pBNB;
   }
   else if ( selection_name == "Dummy" ) {
     sel = new DummySelection;

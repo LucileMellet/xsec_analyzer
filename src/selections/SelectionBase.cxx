@@ -9,6 +9,7 @@ SelectionBase::SelectionBase( const std::string& sel_name ) {
 
   selection_name_ = sel_name;
   num_passed_events_ = 0;
+  true_signal_passed_events_ = 0;
 
   event_number_ = 0;
 
@@ -38,13 +39,18 @@ void SelectionBase::apply_selection( AnalysisEvent* event ) {
   this->compute_reco_observables( event );
 
   // Note that event->is_mc_ is set in CategorizeEvent() above
-  if ( event->is_mc_ ) {
+  //std::cout<<"event->is_mc_ in apply sel "<<event->is_mc_<<std::endl;
+//  if ( event->is_mc_ ) {
+ // std::cout<<"Compute true obs "<<std::endl;
+
     this->compute_true_observables( event );
-  }
+ // }
 
   if ( selected_ ) {
     ++num_passed_events_;
   }
+  if( event->is_mc_ && mc_signal_  && selected_){
+  true_signal_passed_events_+=1;}
 
   ++event_number_;
 }
@@ -52,6 +58,8 @@ void SelectionBase::apply_selection( AnalysisEvent* event ) {
 void SelectionBase::summary() {
   std::cout << selection_name_ << " has " << num_passed_events_
     << " events which passed\n";
+  std::cout << selection_name_ << " has " << true_signal_passed_events_
+    << " true signal events\n";
 }
 
 void SelectionBase::setup_tree() {

@@ -24,12 +24,13 @@ fi
 
 input_files=()
 # Loop over each line of the ntuple list file
-while read line; do
+while IFS= read -r line; do
   # Select lines that do not begin with a '#' character and contain at least
-  # one non-whitespace character. These are assumed to be input file names
-  if [[ ! $line = \#* ]] && [[ $line = *[^[:space:]]* ]]; then
-    # Process the next input ntuple file
-      input_files+=(${line})
+  # one non-whitespace character. These are assumed to be input file names && [[ $line = *[^[:space:]]* ]]
+  echo $line
+  if [[ ! $line = \#* ]] ; then
+    # Process the next input ntuple file 
+      input_files+=("${line}")
   fi
 done < "${ntuple_list_file}"
 

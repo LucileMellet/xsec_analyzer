@@ -19,6 +19,7 @@ void UniverseMaker::init( std::istream& in_file ) {
   // Load the root TDirectoryFile name to use when writing the universes to an
   // output ROOT file
   in_file >> output_directory_name_;
+  std::cout<<"output_directory_name_ "<<output_directory_name_<<std::endl;
 
   // Load the TTree name to use when processing ntuple input files
   std::string ttree_name;

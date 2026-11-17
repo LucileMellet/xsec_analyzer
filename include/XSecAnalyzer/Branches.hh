@@ -20,11 +20,12 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
   // are zero or one.
   //SetBranchAddress(etree,"nslice",&ev.nslice_);
   SetBranchAddress(etree, "nslice", &ev.nslice_ );
+  SetBranchAddress(etree, "run", &ev.run_nb );
 
   // Topological score
   SetBranchAddress(etree, "topological_score", &ev.topological_score_ );
   SetBranchAddress(etree, "CosmicIP", &ev.cosmic_impact_parameter_ );
-  //SetBranchAddress(etree, "CosmicIPAll3D", &ev.CosmicIPAll3D_ );
+  SetBranchAddress(etree, "CosmicIPAll3D", &ev.CosmicIPAll3D_ );
 
   // containment fraction
   SetBranchAddress(etree, "contained_fraction", &ev.contained_fraction_ );
@@ -56,6 +57,9 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
   set_object_input_branch_address( etree, "pfnplanehits_U", ev.pfp_hitsU_ );
   set_object_input_branch_address( etree, "pfnplanehits_V", ev.pfp_hitsV_ );
   set_object_input_branch_address( etree, "pfnplanehits_Y", ev.pfp_hitsY_ );
+  set_object_input_branch_address( etree, "pfpplanesubclusters_U", ev.pfp_subclusU_ );
+  set_object_input_branch_address( etree, "pfpplanesubclusters_V", ev.pfp_subclusV_ );
+  set_object_input_branch_address( etree, "pfpplanesubclusters_Y", ev.pfp_subclusY_ );
 
   // Backtracked PFParticle properties
   set_object_input_branch_address( etree, "backtracked_pdg", ev.pfp_true_pdg_ );
@@ -63,6 +67,9 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
   set_object_input_branch_address( etree, "backtracked_px", ev.pfp_true_px_ );
   set_object_input_branch_address( etree, "backtracked_py", ev.pfp_true_py_ );
   set_object_input_branch_address( etree, "backtracked_pz", ev.pfp_true_pz_ );
+
+  //
+
 
   // Shower properties
   // These are excluded from some ntuples to ensure blindness for the LEE
@@ -73,6 +80,10 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
     set_object_input_branch_address( etree, "shr_start_x_v", ev.shower_startx_ );
     set_object_input_branch_address( etree, "shr_start_y_v", ev.shower_starty_ );
     set_object_input_branch_address( etree, "shr_start_z_v", ev.shower_startz_ );
+    set_object_input_branch_address( etree, "shr_px_v", ev.shower_px_ );
+    set_object_input_branch_address( etree, "shr_py_v", ev.shower_py_ );
+    set_object_input_branch_address( etree, "shr_pz_v", ev.shower_pz_ );
+    set_object_input_branch_address( etree, "shr_energy_y_v", ev.shower_energy_y_ );
     // Shower start distance from reco neutrino vertex (pre-calculated for
     // convenience)
     set_object_input_branch_address( etree, "shr_dist_v",
@@ -91,13 +102,58 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
 
   // primary shower
   SetBranchAddress(etree, "shr_id", &ev.shr_id_ );
+  SetBranchAddress(etree, "shr2_id", &ev.shr2_id_ );
+  SetBranchAddress(etree, "trk_id", &ev.trk_id_ );
   SetBranchAddress(etree, "shr_score", &ev.shr_score_ );
+  SetBranchAddress(etree, "shr_px", &ev.shr_px_lead_ );
+  SetBranchAddress(etree, "shr_py", &ev.shr_py_lead_ );
+  SetBranchAddress(etree, "shr_pz", &ev.shr_pz_lead_ );
   SetBranchAddress(etree, "shr_energy_cali", &ev.shr_energy_cali_ );
+  SetBranchAddress(etree, "shr_energy_tot_cali", &ev.shr_energy_tot_cali_ );
+  SetBranchAddress(etree, "trk_energy_tot", &ev.trk_energy_tot_ );
+  SetBranchAddress(etree, "n_tracks_contained", &ev.n_tracks_contained_ );
+
+  
   SetBranchAddress(etree, "hits_ratio", &ev.hits_ratio_ );
+  SetBranchAddress(etree, "shr_hits_tot", &ev.shr_hits_tot_ );
+  SetBranchAddress(etree, "trk_hits_tot", &ev.trk_hits_tot_ );
   SetBranchAddress(etree, "shrmoliereavg", &ev.shrmoliereavg_ );
+  SetBranchAddress(etree, "shr1shr2moliereavg", &ev.shr1shr2moliereavg_ );
   SetBranchAddress(etree, "shr_distance", &ev.shr_distance_ );
   SetBranchAddress(etree, "shr_tkfit_gap10_dedx_Y", &ev.shr_tkfit_gap10_dedx_Y_ );
+  SetBranchAddress(etree, "shr_tkfit_gap10_dedx_U", &ev.shr_tkfit_gap10_dedx_U_ );
+  SetBranchAddress(etree, "shr_tkfit_gap10_dedx_V", &ev.shr_tkfit_gap10_dedx_V_ );
+  SetBranchAddress(etree, "shr_tkfit_gap10_nhits_Y", &ev.shr_tkfit_gap10_nhits_Y_ );
+  SetBranchAddress(etree, "shr_tkfit_gap10_nhits_U", &ev.shr_tkfit_gap10_nhits_U_ );
+  SetBranchAddress(etree, "shr_tkfit_gap10_nhits_V", &ev.shr_tkfit_gap10_nhits_V_ );
   SetBranchAddress(etree, "shr_tkfit_2cm_dedx_Y", &ev.shr_tkfit_2cm_dedx_Y_ );
+
+  bool has_crt_var = etree.GetBranch("_closestNuCosmicDist") != nullptr;
+  if(has_crt_var){
+  SetBranchAddress(etree, "_closestNuCosmicDist", &ev._closestNuCosmicDist );
+  SetBranchAddress(etree, "crthitpe", &ev.crthitpe );
+  SetBranchAddress(etree, "crtveto", &ev.crtveto );}
+
+  SetBranchAddress(etree, "selected", &ev.selected_PELEE );
+  SetBranchAddress(etree, "_opfilter_pe_beam", &ev._opfilter_pe_beam );
+  SetBranchAddress(etree, "_opfilter_pe_veto", &ev._opfilter_pe_veto );
+  //SetBranchAddress(etree, "trk_llr_pid_score_v", &ev.trk_llr_pid_score_v );
+  SetBranchAddress(etree, "subcluster", &ev.subcluster );
+  //SetBranchAddress(etree, "trkfit", &ev.trkfit );
+  SetBranchAddress(etree, "tksh_distance", &ev.tksh_distance );
+  SetBranchAddress(etree, "tksh_angle", &ev.tksh_angle );
+  SetBranchAddress(etree, "shr_theta", &ev.shr_theta );
+  SetBranchAddress(etree, "n_showers_contained", &ev.n_showers_contained );
+  SetBranchAddress(etree, "pi0_score", &ev.pi0_score );
+  SetBranchAddress(etree, "nonpi0_score", &ev.nonpi0_score );
+  SetBranchAddress(etree, "bkg_score", &ev.bkg_score );
+  SetBranchAddress(etree, "shr_tkfit_npointsvalid", &ev.shr_tkfit_npointsvalid );
+  SetBranchAddress(etree, "shr_tkfit_npoints", &ev.shr_tkfit_npoints );
+  SetBranchAddress(etree, "secondshower_Y_nhit", &ev.secondshower_Y_nhit );
+
+
+  
+
 
   // Track properties
   set_object_input_branch_address( etree, "trk_pfp_id_v", ev.track_pfp_id_ );
@@ -105,7 +161,9 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
   set_object_input_branch_address( etree, "trk_sce_start_x_v", ev.track_startx_ );
   set_object_input_branch_address( etree, "trk_sce_start_y_v", ev.track_starty_ );
   set_object_input_branch_address( etree, "trk_sce_start_z_v", ev.track_startz_ );
-
+  set_object_input_branch_address( etree, "trk_start_x_v", ev.track_startx_raw_ );
+  set_object_input_branch_address( etree, "trk_start_y_v", ev.track_starty_raw_ );
+  set_object_input_branch_address( etree, "trk_start_z_v", ev.track_startz_raw_ );
   // Track start distance from reco neutrino vertex (pre-calculated for
   // convenience)
   set_object_input_branch_address( etree, "trk_distance_v",
@@ -181,13 +239,20 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
   set_object_input_branch_address( etree, "mc_px", ev.mc_nu_daughter_px_ );
   set_object_input_branch_address( etree, "mc_py", ev.mc_nu_daughter_py_ );
   set_object_input_branch_address( etree, "mc_pz", ev.mc_nu_daughter_pz_ );
+  SetBranchAddress(etree, "elec_e", &ev.mc_elec_e_ ); // Electron energy
+  SetBranchAddress(etree, "muon_e", &ev.mc_muon_e_ ); // Muon energy
+  SetBranchAddress(etree, "elec_px", &ev.mc_elec_px_ ); // Electron mom
+  SetBranchAddress(etree, "elec_py", &ev.mc_elec_py_ ); // Electron mom
+  SetBranchAddress(etree, "elec_pz", &ev.mc_elec_pz_ ); // Electron mom
+  SetBranchAddress(etree, "proton_e", &ev.mc_proton_e_ ); // true proton energy
+
 
   // GENIE and other systematic variation weights
   bool has_genie_mc_weights = ( etree.GetBranch("weightSpline") != nullptr );
   if ( has_genie_mc_weights ) {
     SetBranchAddress(etree, "weightSpline", &ev.spline_weight_ );
     SetBranchAddress(etree, "weightTune", &ev.tuned_cv_weight_ );
-    SetBranchAddress(etree, "ppfx_cv", &ev.ppfx_cv_weight_ );
+  //  SetBranchAddress(etree, "ppfx_cv", &ev.ppfx_cv_weight_ );
   }
 
   bool has_weight_map = ( etree.GetBranch("weights") != nullptr );
@@ -213,7 +278,8 @@ void set_event_branch_addresses(TTree& etree, AnalysisEvent& ev)
   // truth particle multiplicity information
   SetBranchAddress(etree, "nelec", &ev.mc_nelec_ ); // Number electrons
   SetBranchAddress(etree, "npi0", &ev.mc_npi0_ ); // Number neutral pions
-  SetBranchAddress(etree, "elec_e", &ev.mc_elec_e_ ); // Electron energy
+  SetBranchAddress(etree, "npion", &ev.mc_npion_ ); // Number charged pions above 40 MeV
+
 }
 
 // Helper function to set branch addresses for the output TTree
@@ -230,8 +296,8 @@ void set_event_output_branch_addresses(TTree& out_tree, AnalysisEvent& ev,
   set_output_branch_address( out_tree, "tuned_cv_weight",
     &ev.tuned_cv_weight_, create, "tuned_cv_weight/F" );
   
-  set_output_branch_address( out_tree, "ppfx_cv_weight",
-    &ev.ppfx_cv_weight_, create, "ppfx_cv_weight/F" );
+ // set_output_branch_address( out_tree, "ppfx_cv_weight",
+  //  &ev.ppfx_cv_weight_, create, "ppfx_cv_weight/F" );
 
   if (useNuMI) {
     set_output_branch_address( out_tree, "normalisation_weight",
@@ -401,6 +467,11 @@ void set_event_output_branch_addresses(TTree& out_tree, AnalysisEvent& ev,
   set_output_branch_address( out_tree, "shr_id", &ev.shr_id_, create, "shr_id/I" );
   set_output_branch_address( out_tree, "shr_score", &ev.shr_score_, create, "shr_score/F" );
   set_output_branch_address( out_tree, "shr_energy_cali", &ev.shr_energy_cali_, create, "shr_energy_cali/F" );
+  set_output_branch_address( out_tree, "shr_energy_tot_cali", &ev.shr_energy_tot_cali_, create, "shr_energy_tot_cali/F" );
+  set_output_branch_address( out_tree, "trk_energy_tot", &ev.trk_energy_tot_, create, "trk_energy_tot/F" );  
+  set_output_branch_address( out_tree, "n_tracks_contained", &ev.n_tracks_contained_, create, "n_tracks_contained/I" );  
+
+  
   set_output_branch_address( out_tree, "hits_ratio", &ev.hits_ratio_, create, "hits_ratio/F" );
   set_output_branch_address( out_tree, "shrmoliereavg", &ev.shrmoliereavg_, create, "shrmoliereavg/F" );
   set_output_branch_address( out_tree, "shr_distance", &ev.shr_distance_, create, "shr_distance/F" );

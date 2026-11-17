@@ -1,0 +1,17 @@
+nuecc_bnb_config
+stv_tree
+NueCC0piBNB
+6
+0 0 "NueCC0piBNB_MC_Signal && NueCC0piBNB_mc_electron_energy >= 0.0 && NueCC0piBNB_mc_electron_energy < 0.4"
+0 0 "NueCC0piBNB_MC_Signal && NueCC0piBNB_mc_electron_energy >= 0.4 && NueCC0piBNB_mc_electron_energy < 0.65"
+0 0 "NueCC0piBNB_MC_Signal && NueCC0piBNB_mc_electron_energy >= 0.65 && NueCC0piBNB_mc_electron_energy < 0.99"
+0 0 "NueCC0piBNB_MC_Signal && NueCC0piBNB_mc_electron_energy >= 0.9 && NueCC0piBNB_mc_electron_energy < 1.5"
+0 0 "NueCC0piBNB_MC_Signal && NueCC0piBNB_mc_electron_energy >= 1.5 && NueCC0piBNB_mc_electron_energy < 4.5"
+1 -1 "! NueCC0piBNB_MC_Signal"
+
+5
+0 0 "NueCC0piBNB_sel_nu_e_cc && NueCC0piBNB_reco_electron_energy >= 0.0 && NueCC0piBNB_reco_electron_energy < 0.4"
+0 0 "NueCC0piBNB_sel_nu_e_cc && NueCC0piBNB_reco_electron_energy >= 0.4 && NueCC0piBNB_reco_electron_energy < 0.65"
+0 0 "NueCC0piBNB_sel_nu_e_cc && NueCC0piBNB_reco_electron_energy >= 0.65 && NueCC0piBNB_reco_electron_energy < 0.9"
+0 0 "NueCC0piBNB_sel_nu_e_cc && NueCC0piBNB_reco_electron_energy >= 0.9 && NueCC0piBNB_reco_electron_energy < 1.5"
+0 0 "NueCC0piBNB_sel_nu_e_cc && NueCC0piBNB_reco_electron_energy >= 1.5 && NueCC0piBNB_reco_electron_energy < 4.5"

@@ -31,7 +31,9 @@ void make_plots( const std::string& branchexpr, const std::string& selection,
   const std::set<int>& runs, std::vector<double> bin_low_edges,
   const std::string& x_axis_label = "",
   const std::string& y_axis_label = "", const std::string& title = "",
-  const std::string& sel_name_for_categories = "CC1muNp0pi",
+  //const std::string& sel_name_for_categories = "NumuCC0piNpBNB",
+  const std::string& sel_name_for_categories = "NueCC0piBNB",
+  //const std::string& sel_name_for_categories = "NueCC0pi0pBNB",
   const std::string& mc_event_weight = DEFAULT_MC_EVENT_WEIGHT )
 {
   // Get the number of bins to use in histograms
@@ -73,7 +75,10 @@ void make_plots( const std::string& branchexpr, const std::string& selection,
   // Add files for each of the selected runs to the appropriate TChain. Also
   // update the corresponding POT normalizations. Use the FilePropertiesManager
   // to find the right ntuple files for each run.
+  std::cout<<"about to ntuple map in plots"<<std::endl;
   const auto& ntuple_map = fpm.ntuple_file_map();
+    std::cout<<"about to data_norm_map in plots"<<std::endl;
+
   const auto& data_norm_map = fpm.data_norm_map();
 
   for ( const int& run : runs ) {
@@ -299,18 +304,22 @@ void make_plots( const std::string& branchexpr, const std::string& selection,
   double ymax = stat_err_hist->GetBinContent( stat_err_hist->GetMaximumBin() );
   double ymax2 = on_data_hist->GetBinContent( on_data_hist->GetMaximumBin() );
   if ( ymax < ymax2 ) ymax = ymax2;
-
+  //ymax = 3000;
   // Redraw the histograms with the updated y-axis range
-  on_data_hist->GetYaxis()->SetRangeUser( 0., 1.05*ymax );
+ // on_data_hist->GetYaxis()->SetRangeUser( 0., 1.05*ymax );
+  on_data_hist->GetYaxis()->SetRangeUser( 0., 2.5*ymax );
   on_data_hist->Draw( "E1 same" );
 
   // Prepare the plot legend
-  TLegend* lg = new TLegend( 0.64, 0.32, 0.94, 0.85 );
+ // TLegend* lg = new TLegend( 0.64, 0.32, 0.94, 0.9 );
+  TLegend* lg = new TLegend( 0.24, 0.32, 0.54, 0.9 );
 
   std::string legend_title = get_legend_title( pot_on );
   lg->SetHeader( legend_title.c_str(), "C" );
 
-  lg->AddEntry( on_data_hist, "Data (beam on)", "lp" );
+ //lg->AddEntry( on_data_hist, "Data (beam on)", "lp" );
+   double total_events_FD = on_data_hist->Integral();
+  lg->AddEntry( on_data_hist, Form( "Fake Data (Nuwro): %d", int(total_events_FD) ), "lp" );
   lg->AddEntry( stat_err_hist, "Statistical uncertainty", "f" );
 
   double total_events = stat_err_hist->Integral();
@@ -323,16 +332,20 @@ void make_plots( const std::string& branchexpr, const std::string& selection,
     // Use TH1::Integral() to account for CV reweighting correctly
     double events_in_category = category_hist->Integral();
     double category_percentage = events_in_category * 100. / total_events;
+    std::cout<<"tot events : "<<total_events<<" events_in_category= "<<events_in_category<<std::endl;
 
-    std::string cat_pct_label = Form( "%.2f%#%", category_percentage );
+   // std::string cat_pct_label = Form( "%.2f%#%", category_percentage );
+    std::string cat_pct_label = Form( "%.2f", events_in_category );
 
     lg->AddEntry( category_hist, (label + ", " + cat_pct_label).c_str(), "f" );
   }
 
   double beam_off_events = off_data_hist->Integral();
+ // double beam_off_events = 0; //for fake data
   double beam_off_percentage = beam_off_events * 100. / total_events;
 
-  std::string off_pct_label = Form( "%.2f%#%", beam_off_percentage );
+ // std::string off_pct_label = Form( "%.2f%#%", beam_off_percentage );
+  std::string off_pct_label = Form( "%.2f", beam_off_events );
 
   lg->AddEntry( off_data_hist, ("Data (beam off), "
     + off_pct_label).c_str(), "f" );
@@ -406,6 +419,7 @@ void make_plots( const std::string& branchexpr, const std::string& selection,
   line->SetLineStyle( 9 ); // dashed
   line->Draw();
 
+  c1->SaveAs(Form("ProcessedSamples_tests/Distribution_%s_%s_run5_recoshronly.pdf",branchexpr.c_str(),sel_name_for_categories.c_str()));  
   c1->Update();
 }
 
@@ -414,7 +428,7 @@ void make_plots( const std::string& branchexpr, const std::string& selection,
   const std::set<int>& runs, double xmin, double xmax, int Nbins,
   const std::string& x_axis_label = "", const std::string& y_axis_label = "",
   const std::string& title = "",
-  const std::string& sel_name_for_categories = "CC1muNp0pi",
+  const std::string& sel_name_for_categories = "NueCC0piBNB",
   const std::string& mc_event_weight = DEFAULT_MC_EVENT_WEIGHT )
 {
   // Generates a vector of bin low edges equivalent to the approach used by the
@@ -440,52 +454,38 @@ void plots() {
 
   //const std::string sel_CCNpi = "sel_nu_mu_cc && sel_no_reco_showers && sel_has_muon_candidate && sel_has_p_candidate && !sel_passed_proton_pid_cut && sel_protons_contained"; // && sel_lead_p_passed_mom_cuts";
 
-  make_plots( "topological_score",
-    "CC1muNp0pi_reco_vertex_in_FV && CC1muNp0pi_pfp_starts_in_PCV",
-    std::set<int>{4}, 0., 1., 40, "topological score", "events", "Run 4b" );
+  // make_plots("NueCC0piBNB_reco_electron_energy",
+  //  "NueCC0piBNB_sel_nu_e_cc",std::set<int>{1},{ 0., 0.4, 0.65, 0.9, 1.5, 4.5 }, "E_{e}^{reco} [GeV]", "events", "Run 1" );
 
-  //make_plots( "reco_nu_vtx_sce_z", sel_CCNpi, std::set<int>{1}, FV_Z_MIN,
-  //  FV_Z_MAX, 40, "reco vertex z [cm]", "events", "Run 1" );
+  //  make_plots("NueCC0piBNB_reco_opening_ep_angle",
+  //  "NueCC0piBNB_sel_nu_e_cc",std::set<int>{1},{ -0.9,-0.500,-0.250,0,0.250,0.5,1}, "cos#theta_{ep}^{reco}", "events", "Run 1" );
 
-  //make_plots( "delta_pT", "sel_CCNp0pi", // && sel_topo_cut_passed",
-  //  std::set<int>{1}, 0., 0.8, 15, "#deltap_{T} [GeV]", "events",
-  //  "Runs 1-3" );
-
-  // NEW COMPARISONS with MCC8 CCNp
-
-  //make_plots( "p3_mu.CosTheta()", "sel_CCNp0pi", std::set<int>{1,2,3},
-  //  { -1.0, -0.82, -0.66, -0.39, -0.16, 0.05, 0.25, 0.43, 0.59, 0.73,
-  //  0.83, 0.91, 1.0 }, "cos#theta_{#mu}", "events",
-  //  "MCC9 CCNp (Run 1)" );
-
-  //make_plots( "TMath::ACos( (p3_mu.X()*p3_lead_p.X() + "
-  //"p3_mu.Y()*p3_lead_p.Y() + p3_mu.Z()*p3_lead_p.Z()) / p3_mu.Mag()"
-  //"/ p3_lead_p.Mag() )", "sel_CCNp0pi", std::set<int>{1},
-  //  { 0.0, 0.8, 1.2, 1.57, 1.94, 2.34, M_PI }, "#theta_{#mu-p}", "events",
-  //  "MCC9 CCNp (Run 1, spline weights only)",
-  //  "spline_weight" );
-
-  //make_plots( "p3_lead_p.Mag()", "sel_CCNp0pi", std::set<int>{1},
-  //  { 0.3, 0.41, 0.495, 0.56, 0.62, 0.68, 0.74, 0.8, 0.87, 0.93, 1.2 },
-  //  "p_{p} (GeV)", "events",
-  //  "MCC9 CCNp (Run 1, spline weights only)",
-  //  "spline_weight" );
-
-  //make_plots( "p3_mu.Mag()", "sel_CCNp0pi", std::set<int>{1},
-  //  { 0.1, 0.18, 0.3, 0.48, 0.75, 1.14, 2.5 },
-  //  "p_{#mu} (GeV)", "events",
-  //  "MCC9 CCNp (Run 1, spline weights only)",
-  //  "spline_weight" );
-
-  //make_plots( "p3_lead_p.CosTheta()", "sel_CCNp0pi", std::set<int>{1},
-  //  { -1.0, -0.5, 0.0, 0.27, 0.45, 0.62, 0.76, 0.86, 0.94, 1.0 },
-  //  "cos#theta_{p}", "events",
-  //  "MCC9 CCNp (Run 1, spline weights only)",
-  //  "spline_weight" );
-
-  //make_plots( "p3_mu.CosTheta()", sel_CCincl, std::set<int>{1},
-  //  { -1.00, -0.5, 0.00, 0.27, 0.45, 0.62, 0.76, 0.86, 0.94, 1.0 },
-  //  "cos#theta_{#mu}", "events",
-  //  "Steven G's CC inclusive (Run 1)" );
+    make_plots("NueCC0piBNB_reco_electron_angle",
+    "NueCC0piBNB_sel_nu_e_cc",std::set<int>{5},{ -1.,0.2,0.7,0.9,1}, "cos#theta_{e}^{reco}", "events", "Runs 1" );
+  //   make_plots("NueCC0piBNB_reco_proton_angle",
+  //  "NueCC0piBNB_sel_nu_e_cc",std::set<int>{1},{ -1,0,0.4,0.55,0.7,0.85,1}, "cos#theta_{p}^{reco}", "events", "Run 1" );
+  //  make_plots("NueCC0piBNB_reco_proton_energy",
+  //  "NueCC0piBNB_sel_nu_e_cc",std::set<int>{1},{ 0.0,0.05,0.1,0.15,0.2,0.3,0.8}, "KE_{p}^{reco} [GeV]", "events", "Run 1" );
+  // make_plots("NueCC0pi0pBNB_reco_proton_energy",
+  //  "NueCC0pi0pBNB_sel_nu_e_cc",std::set<int>{1},{ 0.0,0.05}, "KE_{p}^{reco} [GeV]", "events", "Run 1" );
+    /*
+   make_plots("NumuCC0piNpBNB_reco_proton_energy",
+    "NumuCC0piNpBNB_sel_nu_mu_cc",std::set<int>{1},{ 0.0,0.05,0.1,0.15,0.2,0.3,0.8}, "KE_{p}^{reco} [GeV]", "events", "Run 1" );
+   make_plots("NumuCC0piNpBNB_muon_energy_",
+    "NumuCC0piNpBNB_sel_nu_mu_cc",std::set<int>{1},{ 0., 0.4, 0.65, 0.9, 1.5, 4.5 }, "E_{#mu}^{reco} [GeV]", "events", "Run 1" );
+   make_plots("NumuCC0piNpBNB_cos_muon_theta_",
+    "NumuCC0piNpBNB_sel_nu_mu_cc",std::set<int>{1},{ -1.,0.2,0.7,0.9,1}, "cos#theta_{#mu}^{reco}", "events", "Run 1" );
+   make_plots("NumuCC0piNpBNB_muon_Prot_Ang_",
+    "NumuCC0piNpBNB_sel_nu_mu_cc",std::set<int>{1},{ -0.9,-0.500,-0.250,0,0.250,0.5,1}, "cos#theta_{#mu p}^{reco}", "events", "Run 1" );
+    make_plots("NumuCC0piNpBNB_reco_proton_angle",
+    "NumuCC0piNpBNB_sel_nu_mu_cc",std::set<int>{1},{ -1,0,0.4,0.55,0.7,0.85,1}, "cos#theta_{p}^{reco}", "events", "Run 1" );
+ make_plots("NumuCC0pi0pBNB_reco_proton_energy",
+    "NumuCC0pi0pBNB_sel_nu_mu_cc",std::set<int>{1},{ 0.0,0.05}, "KE_{p}^{reco} [GeV]", "events", "Run 1" );
+  */
+  
+  
+  
+  
+  
 
 }
