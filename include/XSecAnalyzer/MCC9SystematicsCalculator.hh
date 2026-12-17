@@ -238,7 +238,7 @@ double MCC9SystematicsCalculator::evaluate_observable( const Universe& univ,
 
   // Select only true bin of interest based on event category
   // Construct string to check against
-  std::string category_string = "category == " + event_category;
+  std::string category_string = "NueCC0piBNB_EventCategory == " + event_category;
 
   for ( size_t tb = 0u; tb < num_true_bins; ++tb ) {
     const auto& tbin = true_bins_.at( tb );

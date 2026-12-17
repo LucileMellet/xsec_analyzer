@@ -245,7 +245,7 @@ class FilePropertiesManager {
         // Convert the type string into an enum class value
 
         std::cout << "about to get ntuple type "<<std::endl;
-       // std::cout << "type_str"<<std::endl;
+        std::cout << "type_str"<<std::endl;
        // std::cout << type_str<<std::endl;
 
         NtupleFileType type = string_to_file_type_map_.at( type_str );

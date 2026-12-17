@@ -1,0 +1,29 @@
+# Format: file_name run file_type [triggers POT (for data only)]
+# Beam-off data
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-Run5_bnb_beamOff_PeLee_ntuples_run5_ana_ana_bdt.root 5 extBNB 107466402 0
+#
+# Beam-on data fake data Nuwro
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-high_stat_prodgenie_bnb_nu_nuwro_overlay_run5_pelee.root 5 onBNB 35265730 3.68E+20
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_overlay_ntuple_v08_00_00_67_run5_ana_bdt.root 5 numuMC
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_intrinsic_nue_overlay_pandora_unified_reco2_reco2_ana_bdt.root 5 nueMC
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run5_dirt_bdt.root 5 dirtMC
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_CV_nue_run15_bdt.root 5 detVarCV
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_LYD_nue_run15_bdt.root 5 detVarLYdown
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_LYR_nue_run15_bdt.root 5 detVarLYrayl
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_LYA_nue_run15_bdt.root 5 detVarLYatten
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_SCE_nue_run15_bdt.root 5 detVarSCE
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_R2_nue_run15_bdt.root 5 detVarRecomb2
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_X_nue_run15_bdt.root 5 detVarWMX
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_YZ_nue_run15_bdt.root 5 detVarWMYZ
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_AXZ_nue_run15_bdt.root 5 detVarWMAngleXZ
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-detsys_AYZ_nue_run15_bdt.root 5 detVarWMAngleYZ
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_DetVar_bnb_CV_Pandora_Unified_reco2_run5_ana_bdt.root 5 detVarCV
+##/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run4_5_bnb_nu_overlay_detvar_LYDown_reco2_pandora_unified_run5_ana_bdt.root 5 detVarLYdown
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run4_5_bnb_nu_overlay_detvar_LYRayleigh_reco2_pandora_unified_run5_ana_bdt.root 5 detVarLYrayl
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-Run_5_BNB_Nu_Detvar_LYAttenuation_Pandora_Reco2_run5_ana_bdt.root 5 detVarLYatten
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_detvar_SCE_pandora_reco2_ana_bdt.root 5 detVarSCE
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_detvar_Recomb2_pandora_reco2_ana_bdt.root 5 detVarRecomb2
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_detvar_wire_mod_x_Pandora_reco2_reco2_ana_bdt.root 5 detVarWMX
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_detvar_wire_mod_yz_Pandora_reco2_reco2_ana_bdt.root 5 detVarWMYZ
+##/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_detvar_Pandora_WireMod_Theta_XZ_reco2_reco2_ana_bdt.root 5 detVarWMAngleXZ
+#/exp/uboone/data/users/lmellet/ProcessedSamples_tests/run5/xsec-ana-run5_bnb_nu_detvar_Pandora_WireMod_Theta_YZ_reco2_reco2_ana_bdt.root 5 detVarWMAngleYZ

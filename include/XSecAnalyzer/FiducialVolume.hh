@@ -70,7 +70,8 @@ inline double integrated_numu_flux_in_FV( double pot ) {
   }
   else {
     constexpr double numu_per_cm2_per_POT_in_AV = 7.3762291e-10;
-    flux = pot * numu_per_cm2_per_POT_in_AV; // numu / cm^2
+   // flux = pot * numu_per_cm2_per_POT_in_AV; // numu / cm^2
+    flux = 5.207088027E+09; //BNB nues
   }
   return flux;
 }

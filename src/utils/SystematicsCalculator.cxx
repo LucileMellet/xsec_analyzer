@@ -97,7 +97,7 @@ SystematicsCalculator::SystematicsCalculator(
   // just grab the first key from the input TFile and assume it's the right
   // one to use.
   std::string tdf_name = respmat_tdirectoryfile_name;
-  std::cout<<"respmat_tdirectoryfile_name:  "<<respmat_tdirectoryfile_name<<std::endl;
+ // std::cout<<"respmat_tdirectoryfile_name:  "<<respmat_tdirectoryfile_name<<std::endl;
   if ( tdf_name.empty() ) {
     tdf_name = in_tfile.GetListOfKeys()->At( 0 )->GetName();
     std::cout << "respmat_tdirectoryfile_name given to SystematicsCalculator"
@@ -432,7 +432,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
       run_to_bnb_trigs_map.at( run ) += pot_and_trigs.trigger_count_;
 
     } // BNB data files
-    std::cout<<"about to look at EXT things"<<std::endl;
+  //  std::cout<<"about to look at EXT things"<<std::endl;
 
     const auto& ext_file_set = type_map.at( NFT::kExtBNB );
     for ( const std::string& ext_file : ext_file_set ) {
@@ -452,7 +452,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
   // into a single number. This will be used to normalize the detVar MC
   // samples.
   total_bnb_data_pot_ = 0.;
-      std::cout<<"about to sum data POTs"<<std::endl;
+  //    std::cout<<"about to sum data POTs"<<std::endl;
 
   for ( const auto& pair : run_to_bnb_pot_map ) {
     total_bnb_data_pot_ += pair.second;
@@ -494,6 +494,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
           TFile temp_mc_file( file_name.c_str(), "read" );
           TParameter<float>* temp_pot = nullptr;
           temp_mc_file.GetObject( "summed_pot", temp_pot );
+      //    std::cout<<"Got POT"<<std::endl;
           if ( !temp_pot ) throw std::runtime_error(
             "Missing POT in MC file!" );
           file_pot = temp_pot->GetVal();
@@ -510,6 +511,8 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
 
         TDirectoryFile* subdir = nullptr;
         root_tdir.GetObject( subdir_name.c_str(), subdir );
+                  std::cout<<"Got subdir name"<<std::endl;
+
         if ( !subdir ) throw std::runtime_error(
           "Missing TDirectoryFile " + subdir_name );
 
@@ -618,11 +621,13 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
         // of true and reco bins easily.
         auto temp_2d_hist = get_object_unique_ptr< TH2D >(
           "unweighted_0_2d", *subdir );
+      //    std::cout<<"Got TH2D"<<std::endl;
 
         // NOTE: the convention of the UniverseMaker class is to use
         // x as the true axis and y as the reco axis.
         int num_true_bins = temp_2d_hist->GetXaxis()->GetNbins();
         int num_reco_bins = temp_2d_hist->GetYaxis()->GetNbins();
+       //   std::cout<<"Got bins "<<num_true_bins<<" "<<num_reco_bins<<std::endl;
 
         // Let's handle the fake BNB data samples first.
         if ( is_fake_data ) {
@@ -725,6 +730,8 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
           // "unweighted" in the response matrix files. Retrieve the
           // corresponding histograms.
           // TODO: revisit this assumption as appropriate
+       //   std::cout<<"about to get all TH1D and 2D from line 750"<<std::endl;
+
           auto hist_reco = get_object_unique_ptr< TH1D >(
             "unweighted_0_reco", *subdir );
 
@@ -742,6 +749,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
 
           auto hist_true2d = get_object_unique_ptr< TH2D >(
             "unweighted_0_true2d", *subdir );
+       //   std::cout<<"Got all TH1D and 2D from line 750"<<std::endl;
 
           double temp_scale_factor = 1.;
           if ( is_altCV ) {
@@ -793,6 +801,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
 
         // Now handle the reweightable systematic universes
         else if ( is_reweightable_mc ) {
+           //           std::cout<<"in loop for is_reweightable mc"<<std::endl;
 
           // If this is our first reweightable MC ntuple file, then build
           // the map of reweighting universes from the 2D histogram keys in
@@ -857,6 +866,8 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
           // Iterate over the reweighting universes, retrieve the
           // histograms for each, and add their POT-scaled contributions
           // from the current ntuple file to the total
+          //          std::cout<<"about to start for loop on rw_universes"<<std::endl;
+
           for ( auto& rw_pair : rw_universes_ ) {
             std::string univ_name = rw_pair.first;
             auto& univ_vec = rw_pair.second;
@@ -870,6 +881,8 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
               // stored in the Universe object itself. If this check fails,
               // something went wrong with the key sorting imposed by the
               // input TDirectoryFile.
+ //             std::cout<<"about to check universes ordering"<<std::endl;
+ 
               if ( u_idx != universe.index_ ) throw std::runtime_error(
                 "Universe sorting went wrong!" );
 
@@ -877,6 +890,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
               // current TDirectoryFile
               std::string hist_name_prefix = univ_name
                 + '_' + std::to_string( u_idx );
+          //    std::cout<<"about to get all TH1D&2D"<<std::endl;
 
               auto h_reco = get_object_unique_ptr< TH1D >(
                 (hist_name_prefix + "_reco"), *subdir );
@@ -895,15 +909,35 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
 
               auto h_true2d = get_object_unique_ptr< TH2D >(
                 (hist_name_prefix + "_true2d"), *subdir );
+          //    std::cout<<"Got all hists"<<std::endl;
+           //   std::cout<<"rw_scale_factor = "<<rw_scale_factor<<std::endl;
 
+              std::cout << "Universe " << u_idx << std::endl;
+
+std::cout << "Reco: "
+          << h_reco->GetName()
+          << " entries=" << h_reco->GetEntries()
+          << std::endl;
               // Scale these histograms to the appropriate BNB data POT for
               // the current run
-              h_reco->Scale( rw_scale_factor );
-              h_true->Scale( rw_scale_factor );
-              h_2d->Scale( rw_scale_factor );
-              h_categ->Scale( rw_scale_factor );
-              h_reco2d->Scale( rw_scale_factor );
-              h_true2d->Scale( rw_scale_factor );
+std::cout << "scale reco" << std::endl;
+h_reco->Scale(rw_scale_factor);
+
+std::cout << "scale true" << std::endl;
+h_true->Scale(rw_scale_factor);
+
+std::cout << "scale 2d" << std::endl;
+h_2d->Scale(rw_scale_factor);
+
+std::cout << "scale categ" << std::endl;
+h_categ->Scale(rw_scale_factor);
+
+std::cout << "scale reco2d" << std::endl;
+h_reco2d->Scale(rw_scale_factor);
+
+std::cout << "scale true2d" << std::endl;
+h_true2d->Scale(rw_scale_factor);
+           //   std::cout<<"rescaled all hists"<<std::endl;
 
               // Add their contributions to the owned histograms for the
               // current Universe object
@@ -913,6 +947,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
               universe.hist_categ_->Add( h_categ.get() );
               universe.hist_reco2d_->Add( h_reco2d.get() );
               universe.hist_true2d_->Add( h_true2d.get() );
+         //     std::cout<<"added all hists"<<std::endl;
 
             } // universes indices
 
@@ -933,7 +968,7 @@ void SystematicsCalculator::build_universes( TDirectoryFile& root_tdir ) {
   // situation if needed by adding the total EXT histograms to the BNB "data"
   // histograms.
   if ( using_fake_data ) {
-    std::cout<<" we are in fake data"<<std::endl;
+ //   std::cout<<" we are in fake data"<<std::endl;
     const TH1D* ext_hist = data_hists_.at( NFT::kExtBNB ).get(); // EXT data
     TH1D* bnb_hist = data_hists_.at( NFT::kOnBNB ).get();
 
@@ -1091,7 +1126,7 @@ template < class UniversePointerContainer >
 
   // Loop over universes
   int num_universes = universes.size();
-  std::cout<<"num_universes "<<num_universes<<std::endl;
+ // std::cout<<"num_universes "<<num_universes<<std::endl;
   for ( int u_idx = 0; u_idx < num_universes; ++u_idx ) {
 
     const auto& univ = universes.at( u_idx );
@@ -1189,7 +1224,7 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     // If the current covariance matrix is defined as a sum of others, then
     // just add the existing ones together to compute it
     if ( type == "sum" ) {
-        std::cout<<"in type SUM"<<std::endl;
+      //  std::cout<<"in type SUM"<<std::endl;
 
       int count = 0;
       config_file >> count;
@@ -1205,7 +1240,7 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     } // sum type
 
     else if ( type == "MCstat" ) {
-  std::cout<<"in MC stat type"<<std::endl;
+  //std::cout<<"in MC stat type"<<std::endl;
 
       size_t num_cm_bins = this->get_covariance_matrix_size();
       const auto& cv_univ = this->cv_universe();
@@ -1225,7 +1260,7 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     } // MCstat type
 
     else if ( type == "BNBstat" || type == "EXTstat" ) {
-  std::cout<<"in BNB/EXT stat type"<<std::endl;
+  //std::cout<<"in BNB/EXT stat type"<<std::endl;
 
       bool use_ext = false;
       if ( type == "EXTstat" ) use_ext = true;
@@ -1245,7 +1280,7 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     } // BNBstat and EXTstat types
 
     else if ( type == "MCFullCorr" ) {
-        std::cout<<"in MCFULLCorr stat type"<<std::endl;
+    //    std::cout<<"in MCFULLCorr stat type"<<std::endl;
 
       // Read in the fractional uncertainty from the configuration file
       double frac_unc = 0.;
@@ -1275,18 +1310,19 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     } // MCFullCorr type
 
     else if ( type == "MCFullCorrCategory" ) {
-        std::cout<<"in MCFullCorrCategory stat type"<<std::endl;
+    //    std::cout<<"in MCFullCorrCategory stat type"<<std::endl;
 
       // Read in the fractional uncertainty from the configuration file
       double frac_unc = 0.;
       config_file >> frac_unc;
 
-      // Read in the category from the configuration file
+      /// Read in the category from the configuration file
       std::string event_category;
       config_file >> event_category;
 
       const double frac2 = std::pow( frac_unc, 2 );
       int num_cm_bins = this->get_covariance_matrix_size();
+     // std::cout<<"in MCFullCorrCategory num_cm_bins = "<<num_cm_bins<<" event_category "<<event_category<<std::endl;
 
       const auto& cv_univ = this->cv_universe();
       for ( size_t a = 0u; a < num_cm_bins; ++a ) {
@@ -1298,7 +1334,8 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
           double cv_b = this->evaluate_observable( cv_univ, b, event_category );
 
           double covariance = cv_a * cv_b * frac2;
-      //    std::cout<<"a = "<<a<<"  cov: "<<covariance<<std::endl;
+         // std::cout<<"in MCFullCorrCategory a = "<<a<<"  cov: "<<covariance<<std::endl;
+       //   std::cout<<"in MCFullCorrCategory cv_a = "<<cv_a<<"  cv_b: "<<cv_b<<" frac2 "<<frac2<<std::endl;
 
           temp_cov_mat.cov_matrix_->SetBinContent( a + 1, b + 1, covariance );
 
@@ -1309,15 +1346,16 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     } // MCFullCorrCategory type
 
     else if ( type == "DV" ) {
-              std::cout<<"in det var stat type"<<std::endl;
+        //     std::cout<<"in det var stat type"<<std::endl;
 
       // Get the detector variation type represented by the current universe
       std::string ntuple_type_str;
       config_file >> ntuple_type_str;
+   //   std::cout<<"after getting ntuple type "<<ntuple_type_str<<std::endl;
 
       const auto& fpm = FilePropertiesManager::Instance();
       auto ntuple_type = fpm.string_to_ntuple_type( ntuple_type_str );
-
+   //   std::cout<<"after string to ntuple type"<<std::endl;
       // Check that it's valid. If not, then complain.
       bool is_not_detVar = !ntuple_type_is_detVar( ntuple_type );
       if ( is_not_detVar ) {
@@ -1327,27 +1365,30 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
       // Use a bare pointer for the CV universe so that we can reassign it
       // below if needed. References can't be reassigned after they are
       // initialized.
+     // std::cout<<"about to get CV pointer "<<std::endl;
       const auto* detVar_cv_u = detvar_universes_.at( NFT::kDetVarMCCV ).get();
+     // std::cout<<"about to get detvar pointer"<<std::endl;
       const auto& detVar_alt_u = detvar_universes_.at( ntuple_type );
+    //  std::cout<<"after getting ntuple and its CV ntuple"<<std::endl;
 
       // The Recomb2 and SCE variations use an alternate "extra CV" universe
       // since they were generated with smaller MC statistics.
       // TODO: revisit this if your detVar samples change in the future
       // BNB only
-      if (!useNuMI) {
+  /*   if (!useNuMI) {
         if ( ntuple_type == NFT::kDetVarMCSCE
           || ntuple_type == NFT::kDetVarMCRecomb2 )
         {
           detVar_cv_u = detvar_universes_.at( NFT::kDetVarMCCVExtra ).get();
         }
-      }
+      }*/ 
 
       make_cov_mat( *this, temp_cov_mat, *detVar_cv_u,
         *detVar_alt_u, false, false );
     } // DV type
 
     else if ( type == "RW" || type == "FluxRW" ) {
-        std::cout<<"in RW || FluxRW  type"<<std::endl;
+      //  std::cout<<"in RW || FluxRW  type"<<std::endl;
 
       // Treat flux variations in a special way by setting a flag
       bool is_flux_variation = false;
@@ -1378,7 +1419,7 @@ std::unique_ptr< CovMatrixMap > SystematicsCalculator::get_covariances() const
     } // RW and FluxRW types
 
     else if ( type == "AltUniv" ) {
-        std::cout<<"in AltUNiv  type"<<std::endl;
+      //  std::cout<<"in AltUNiv  type"<<std::endl;
 
       std::vector< const Universe* > alt_univ_vec;
       for ( const auto& univ_pair : alt_cv_universes_ ) {
@@ -1726,7 +1767,7 @@ void SystematicsCalculator::dump_universe_observables(
     } // RW and FluxRW types
 
     else if ( type == "AltUniv" ) {
-      std::cout<<"type == AltUniv in dump univ"<<std::endl;
+  //    std::cout<<"type == AltUniv in dump univ"<<std::endl;
 
       std::vector< const Universe* > alt_univ_vec;
       for ( const auto& univ_pair : alt_cv_universes_ ) {

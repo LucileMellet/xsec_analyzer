@@ -41,6 +41,7 @@ class NueCC0pi0pBNB : public SelectionBase {
     float reco_electron_energy_;
     float mc_electron_energy_;
     float true_elec_e;
+    float mc_elec_pz_;
 
     float reco_electron_angle_;
     float reco_opening_ep_angle_;

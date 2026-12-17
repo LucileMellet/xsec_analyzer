@@ -39,6 +39,8 @@ import numpy as np
 import xgboost as xgb
 import ROOT
 import pickle
+import os
+
 # Suppress ROOT info/warning banners; keep errors.
 ROOT.gROOT.SetBatch(True)
 ROOT.gErrorIgnoreLevel = ROOT.kError
@@ -913,11 +915,13 @@ def process_ntuple(
 
     print(f"\nInput  : {input_file}")
     print(f"Output : {output_file}")
-
+    print(repr(os.path.abspath(str(input_file))))
     # Open with PyROOT and locate the Pandora tree.
     src = ROOT.TFile.Open(str(input_file), "READ")
+    print("input file opened in read mode")
     if not src or src.IsZombie():
         raise IOError(f"Cannot open input file: {input_file}")
+    print("input file is not zombie")
 
     missing = []
     try:

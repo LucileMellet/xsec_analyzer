@@ -40,6 +40,7 @@ class NueCC0piBNB : public SelectionBase {
     // observables
     float reco_electron_energy_;
     float mc_electron_energy_;
+    float mc_elec_pz_;
     float true_elec_e;
 
     float reco_electron_angle_ ;

@@ -1,7 +1,7 @@
 // Standard library includes
 #include <iostream>
 
-// XSecAnalyzer includes
+/// XSecAnalyzer includes
 #include "XSecAnalyzer/Functions.hh"
 #include "XSecAnalyzer/Selections/SelectionBase.hh"
 

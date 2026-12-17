@@ -75,6 +75,7 @@ void NueCC0piBNB::compute_true_observables( AnalysisEvent* Event ) {
 
     // set true electron energy
     mc_electron_energy_ = Event->mc_elec_e_;
+    mc_elec_pz_ = Event->mc_elec_pz_;
     true_cos_opening_angle_ = Event->true_cos_opening_angle;
 
 
@@ -616,10 +617,11 @@ Event->_closestNuCosmicDist  = 10.;
 
    this->set_branch( &true_cos_opening_angle_, "opening_angle");
    this->set_branch( &true_proton_angle_, "proton_pz" );
- this->set_branch( &true_proton_ke_, "proton_ke" );
+   this->set_branch( &true_proton_ke_, "proton_ke" );
 
 
     this->set_branch( &mc_electron_energy_, "mc_electron_energy" );
+    this->set_branch( &mc_elec_pz_, "mc_elec_pz_" );
 
   }
   
@@ -654,7 +656,7 @@ Event->_closestNuCosmicDist  = 10.;
     reco_proton_energy_ = BOGUS;
     reco_proton_angle_ = BOGUS;
     mc_electron_energy_ = BOGUS;
-
+    mc_elec_pz_ = BOGUS;
    true_cos_opening_angle_ = BOGUS;
    true_proton_angle_ = BOGUS;
    true_proton_ke_ = 0.;

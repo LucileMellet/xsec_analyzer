@@ -1,0 +1,15 @@
+# Format: file_name run file_type [triggers POT (for data only)]
+# Beam-off data
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/xsec-ana-bnb_beam_off_peleeTuple_uboone_v08_00_00_70_run1.root 1 extBNB 65744587 0
+#
+# Beam-on data fake data Nuwro
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/xsec-ana-high_stat_prodgenie_bnb_nu_overlay_DetVar_Run1_NuWro_reco2_reco2.root 1 onBNB 68743488 3.08E+20
+#/exp/uboone/app/users/lmellet/xsec_analyzer/ProcessedSamples_tests/run1_FD_test_recovery.root 1 onBNB 68743488 3.08E+20
+# Dirt MC
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run1_dirt.root 1 dirtMC
+#
+# Intrinsic nue MC
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run1_nue.root 1 nueMC
+#
+# numu MC
+/exp/uboone/data/users/lmellet/ProcessedSamples_tests/xsec-ana-overlay_peleeTuple_uboone_v08_00_00_70_run1_nu.root 1 numuMC

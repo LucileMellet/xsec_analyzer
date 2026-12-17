@@ -40,6 +40,7 @@ namespace {
   void set_bnb_data_histogram_style( TH1* bnb_hist ) {
 
     bnb_hist->SetLineColor( kBlack );
+    bnb_hist->SetLineStyle( 7 );
     bnb_hist->SetLineWidth( 3 );
     bnb_hist->SetMarkerStyle( kFullCircle );
     bnb_hist->SetMarkerSize( 0.8 );
@@ -126,7 +127,7 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
   auto* syst_ptr = new MCC9SystematicsCalculator(Univ_Output, SYST_Config);
 
   // include full systematics on signal for slice plots, rather than only on response
-  syst_ptr->set_syst_mode(syst_ptr->SystMode::VaryBackgroundAndSignalDirectly);
+  syst_ptr->set_syst_mode(syst_ptr->SystMode::ForXSec);
 
   auto& syst = *syst_ptr;
 
@@ -283,7 +284,7 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
       slice_pred_stack->Add( temp_slice_mc->hist_.get() );
 
       std::string cat_col_prefix = "MC" + std::to_string( cat );
-    TH1D *h1 = new TH1D("h1", "Histogram Title;X-Axis;Y-Axis", 100, 0.0, 100.0); 
+    TH1D *h1 = new TH1D(Form("h1 %s",catname), "Histogram Title;X-Axis;Y-Axis", 100, 0.0, 100.0); 
     h1->SetLineColor(color); 
     h1->SetFillColor(color);
   
@@ -360,6 +361,8 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
     // Loop over the various systematic uncertainties
     int color = 0;
+    int colorid = 0;
+    Int_t colors[] = {7,33 ,2 ,49 ,40 ,42,6,8,4,5};    
     for ( const auto& pair : matrix_map ) {
 
       const auto& key = pair.first;
@@ -397,7 +400,10 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
       if ( color == 5 ) ++color;
       if ( color >= 10 ) color += 10;
 
-      slice_for_syst->hist_->SetLineColor( color );
+std::cout<<"color is "<<colors[colorid]<<std::endl;      
+      slice_for_syst->hist_->SetLineColor( colors[colorid] );
+      colorid+=1;
+      if (colorid >9){colorid  = 0;}
       slice_for_syst->hist_->SetLineWidth( 3 );
     }
 
@@ -406,8 +412,8 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
     auto* total_frac_err_hist = frac_uncertainty_hists.at( "PredTotal" );
     total_frac_err_hist->SetStats( false );
-    total_frac_err_hist->GetYaxis()->SetRangeUser( 0.,
-      total_frac_err_hist->GetMaximum() * 1.05 );
+    //total_frac_err_hist->GetYaxis()->SetRangeUser( 0.,total_frac_err_hist->GetMaximum() * 1.05 );
+    total_frac_err_hist->GetYaxis()->SetRangeUser( 0.,0.45 );
     total_frac_err_hist->SetLineColor( kBlack );
     total_frac_err_hist->SetLineWidth( 3 );
     total_frac_err_hist->Draw( "hist" );
@@ -444,7 +450,7 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
     PlotFileName = Plot_OutputDir + "/" + Plot_Prefix + Form("_%i",FileNameCounter) + Plot_Suffix;
     c2->SaveAs(PlotFileName.c_str());
     FileNameCounter += 1;
-
+/*
     // Dedicated breakdown of the individual DetVar systematics (rather than
     // just their sum, detVar_total). Lets us check whether the DetVars
     // expected to matter more for a given slice actually stand out, or
@@ -483,7 +489,7 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
     PlotFileName = Plot_OutputDir + "/" + Plot_Prefix + Form("_%i",FileNameCounter) + Plot_Suffix;
     c3->SaveAs(PlotFileName.c_str());
     FileNameCounter += 1;
-
+*/
     // Raw CV-vs-variation values (not a derived uncertainty or covariance
     // matrix) for each individual DetVar, overlaid, baseline vs. smoothed
     // side by side -- lets you check whether smoothing visibly reshapes
